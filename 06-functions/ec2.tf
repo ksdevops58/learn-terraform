@@ -1,15 +1,20 @@
-resource "aws_instance" "f {
+resource "aws_instance" "functions" {
     ami = "ami-0055977a6e828a4f4"
     instance_type = "t3.micro"
     vpc_security_group_ids = [aws_security_group.web.id]
-    tags = {
-        Name = "roboshop-web"
+    tags = merge(
+        var.common_tags,
+        {
+            Name = "functional-demo"
+            component = "poc" 
+        
     }
+    )
 
 }
 
-resource "aws_security_group" "web" {
-    name = "web"
+resource "aws_security_group" "functions" {
+    name = "functions"
     description = "Allow all TLS inbound and outbound traffic"
     ingress {
         from_port = 0
@@ -26,8 +31,16 @@ resource "aws_security_group" "web" {
 
     }
 
-    tags = {
-        name = "roboshop-web"
+    tags = merge (
+        vars.common_tags,
+        {
+            Name = "function-sg"
+            component = "poc"
+
+        }
+
+    )
+        
+
 
     }
-}
