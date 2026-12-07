@@ -1,7 +1,7 @@
 resource "aws_instance" "functions" {
     ami = "ami-0055977a6e828a4f4"
     instance_type = "t3.micro"
-    vpc_security_group_ids = [aws_security_group.web.id]
+    vpc_security_group_ids = [aws_security_group.functions.id]
     tags = merge(
         var.common_tags,
         {
@@ -30,16 +30,12 @@ resource "aws_security_group" "functions" {
         cidr_blocks = ["0.0.0.0/0"]
 
     }
-
-    tags = merge (
-        vars.common_tags,
-        {
-            Name = "function-sg"
-            component = "poc"
-
-        }
-
-    )
+tags = merge (
+    var.common_tags,
+    {
+        Name = "function-demo"
+    }
+)
         
 
 
