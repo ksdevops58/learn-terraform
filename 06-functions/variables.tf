@@ -1,7 +1,7 @@
-variable common_tags {
+variable "common_tags" {
     default = {
         project = "roboshop"
-        env = "dev"
-        Terraform = "true"
+        environment = "dev"
+        Terraform = true
     }
 }

@@ -29,3 +29,12 @@ variable "instances" {
     type = list
     default = ["mongodb","rabbitmq","redis","mysql","catalogue","user","cart","shipping","payment","frontend"]
 }
+
+
+variable "zone_id" {
+    default = "Z08201822DLYEN8YY7HD"
+}
+
+variable "domain_name" {
+    default = "sdaws.store1"  
+}
