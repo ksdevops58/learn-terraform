@@ -1,6 +1,6 @@
 module "ec2" {
     #source = "../terraform-aws-instance"
-    source = "git::https://github.com/ksdevops58/learn-terraform/tree/main/terraform-aws-instance?ref=main"
+    source = "git::https://github.com/ksdevops58/terraform-aws-instance.git?ref=main"
     project = "roboshop"
     environment = "dev"
     component = "mongodb"

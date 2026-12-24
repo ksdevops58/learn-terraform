@@ -1,10 +1,10 @@
 resource "aws_instance" "locals_demo" {
     ami = "ami-0055977a6e828a4f4"
     instance_type = "local.instance_type"
-    vpc_security_group_ids = [aws_security_group.web.id]
+    vpc_security_group_ids = [aws_security_group.local_demo.id]
     tags = local.ec2_tags
 }
-resource "aws_security_group" "web" {
+resource "aws_security_group" "locals_demo" {
     name = "web"
     description = "Allow all TLS inbound and outbound traffic"
     ingress {
