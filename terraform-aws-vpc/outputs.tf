@@ -4,5 +4,4 @@ output "vpc_id" {
 
 output "az_info" {
     value = data.aws_availability_zones.available
-    
 }
