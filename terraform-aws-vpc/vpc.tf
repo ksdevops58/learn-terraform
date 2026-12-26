@@ -119,5 +119,70 @@ resource "aws_route_table" "database-route" {
     )
 }
 
+resource "aws_route_table_association" "public" {
+    count = length(var.public_subnet_cidrs)
+    subnet_id = aws_subnet.public[count.index].id
+    route_table_id = aws_route_table.public-route.id
+}
 
+resource "aws_route_table_association" "private" {
+    count = length(var.private_subnet_cidrs)
+    subnet_id = aws_subnet.private[count.index].id
+    route_table_id = aws_route_table.private-route.id
+}
+
+resource "aws_route_table_association" "database" {
+    count = length(var.database_subnet_cidrs)
+    subnet_id = aws_subnet.database[count.index].id
+    route_table_id = aws_route_table.database-route.id
+}
+
+resource "aws_eip" "NAT" {
+    #count = length(var.public_subnet_cidrs)
+    domain = "vpc"
+
+    tags = merge (
+        var.eip_tags,
+        local.common_tags,
+        {
+            Name = "${local.common_name}-nat"
+        }
+    )
+}
+
+resource "aws_nat_gateway" "main" {
+    #count = length(var.public_subnet_cidrs)
+    allocation_id = aws_eip.NAT.id
+    subnet_id = aws_subnet.public[0].id
+
+    tags = merge (
+        var.nat_gateway_tags,
+        local.common_tags
+ )
+
+
+depends_on = [ aws_internet_gateway.main ]
+
+}  
+
+
+resource "aws_route" "public" {
+    route_table_id = aws_route_table.public-route.id
+    destination_cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.main.id
+
+}
+
+resource "aws_route" "private" {
+    route_table_id = aws_route_table.private-route.id
+    destination_cidr_block = "0.0.0.0/0"
+    nat_gateway_id = aws_nat_gateway.main.id
+
+}
+
+resource "aws_route" "database" {
+    route_table_id = aws_route_table.database-route.id
+    destination_cidr_block = "0.0.0.0/0"
+    nat_gateway_id = aws_nat_gateway.main.id
+}
 
